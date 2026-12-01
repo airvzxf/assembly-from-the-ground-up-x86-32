@@ -23,7 +23,7 @@
     #
     .include "006-01-linux.s"
     .include "006-01-record-def.s"
-        .equ O_CREAT_WRONLY_TRUNC, 03101
+        .equ O_CREAT_WRONLY_TRUNC, 01101
 
     .section .data
         input_file_name:

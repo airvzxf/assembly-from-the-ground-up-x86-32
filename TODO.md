@@ -108,5 +108,6 @@
 
 ### Pending in the official website.
 
-- [ ] Apply the bugs reported in the official resource page: [https://savannah.nongnu.org/bugs/?group=pgubook](https://savannah.nongnu.org/bugs/?group=pgubook).
-- [ ] Apply the support requests in the official resource page: [https://savannah.nongnu.org/support/?group=pgubook](https://savannah.nongnu.org/support/?group=pgubook).
+- [x] Apply the bugs reported in the official resource page: [https://savannah.nongnu.org/bugs/?group=pgubook](https://savannah.nongnu.org/bugs/?group=pgubook).
+- [x] Apply the support requests in the official resource page: [https://savannah.nongnu.org/support/?group=pgubook](https://savannah.nongnu.org/support/?group=pgubook).
+  - Reviewed the 50 bugs and 10 support requests (November 2026). The valid ones are fixed; the rest were already fixed in this edition, are not errors, or ask for new content or formats.

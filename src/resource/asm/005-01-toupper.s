@@ -36,7 +36,7 @@
         # "Counting Like a Computer".
         #
         .equ O_RDONLY,              0
-        .equ O_CREAT_WRONLY_TRUNC,  03101
+        .equ O_CREAT_WRONLY_TRUNC,  01101
 
         # Standard file descriptors.
         #

@@ -190,9 +190,11 @@ Table B-2. Integer Instructions.
 > Increments the given register or memory location. Use `incb` to increment
   a byte instead of a word.
 
-**mull** _R/M/I_, _R_ -----> O/S/Z/A/P/C:
+**mull** _R/M_ -----> O/S/Z/A/P/C:
 
-> Perform unsigned multiplication. Same rules as apply to `imull`.
+> Performs unsigned multiplication. Unlike `imull`, it takes only one operand:
+  it multiplies _%eax_ by it and stores the full result in the double-word
+  _%edx_:_%eax_.
 
 **negl** _R/M_ -----> O/S/Z/A/P/C:
 

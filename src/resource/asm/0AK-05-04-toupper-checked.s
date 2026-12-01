@@ -23,7 +23,7 @@
     #
     .include "006-01-linux.s"
         .equ O_RDONLY,             0
-        .equ O_CREAT_WRONLY_TRUNC, 03101
+        .equ O_CREAT_WRONLY_TRUNC, 01101
         .equ ST_ARGC,              0
         .equ ST_ARGV_1,            8
         .equ ST_ARGV_2,            12

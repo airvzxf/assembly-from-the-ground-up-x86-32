@@ -6,7 +6,7 @@
     #     "Hey diddle diddle!" into it.
     #
     .include "006-01-linux.s"
-        .equ O_CREAT_WRONLY_TRUNC, 03101
+        .equ O_CREAT_WRONLY_TRUNC, 01101
 
     .section .data
         file_name:

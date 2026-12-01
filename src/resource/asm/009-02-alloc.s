@@ -94,16 +94,11 @@ _allocate_init:
     movl  %esp, %ebp
 
     # If the brk system call is called with 0 in %ebx,
-    # it returns the last valid usable address.
+    # it returns the current break.
     #
     movl  $SYS_BRK, %eax    # Find out where the
     movl  $0, %ebx          # break is.
     int   $LINUX_SYSCALL
-
-    incl  %eax              # %eax now has the last
-                            # valid address, and we
-                            # want the memory location
-                            # after that.
 
                             # Store the current break.
     movl  %eax, current_break

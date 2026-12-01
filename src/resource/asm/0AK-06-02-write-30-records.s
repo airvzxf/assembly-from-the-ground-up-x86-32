@@ -31,7 +31,7 @@
 _start:
     movl  $SYS_OPEN, %eax
     movl  $file_name, %ebx
-    movl  $03101, %ecx       # Create, write, truncate.
+    movl  $01101, %ecx       # Create, write, truncate.
     movl  $0666, %edx
     int   $LINUX_SYSCALL
     movl  %eax, %esi         # File descriptor.
