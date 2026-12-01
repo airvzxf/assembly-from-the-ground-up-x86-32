@@ -494,8 +494,8 @@ Next, we have our instructions to set up our function:
 
 At this point, our stack looks like this:
 
-    Base Number    <--- 12(%ebp)
-    Power          <--- 8(%ebp)
+    Power          <--- 12(%ebp)
+    Base Number    <--- 8(%ebp)
     Return Address <--- 4(%ebp)
     Old %ebp       <--- (%ebp)
     Current result <--- -4(%ebp) and (%esp)

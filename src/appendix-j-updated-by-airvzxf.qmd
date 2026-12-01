@@ -8,6 +8,16 @@ online at [asm64.rovisoft.net](https://asm64.rovisoft.net/).
 
 All the information is in my [GitHub repository][AJ-MyGitHubRepository]. To check the advance on this project and the pending reviews go to the [TO-DO\'s][AJ-MyTodoList] list. I added some script to compile the [source files][AJ-AsmSourceCode], emulating to i386/x86.
 
+This edition also applies the errata that readers sent to the
+book's official page on Savannah: the [bug reports][AJ-SavannahBugs]
+and the [support requests][AJ-SavannahSupport]. I reviewed the 50 bug
+reports and 10 support requests in November 2026 and fixed the valid
+ones: wrong numbers in the text, the `open` flags of the examples in
+chapter 5 (`01101` instead of `03101`, which also set `O_APPEND`), the
+stack diagram of `power`, the program break in chapter 9, and several
+smaller typos. Most of the other reports were already fixed in this
+edition, were not errors, or asked for new content.
+
 Motivations {#motivations}
 -----------
 
@@ -30,6 +40,8 @@ Motivations {#motivations}
 [AJ-MyGitHubRepository]: https://github.com/airvzxf/assembly-from-the-ground-up-x86-32
 [AJ-X86-64Repository]: https://github.com/airvzxf/assembly-from-the-ground-up-x86-64
 [AJ-MyTodoList]: https://github.com/airvzxf/assembly-from-the-ground-up-x86-32/blob/main/TODO.md
+[AJ-SavannahBugs]: https://savannah.nongnu.org/bugs/?group=pgubook
+[AJ-SavannahSupport]: https://savannah.nongnu.org/support/?group=pgubook
 [AJ-NASM]: https://nasm.us/
 [AJ-FASM]: https://flatassembler.net/
 [AJ-AsmSourceCode]: https://github.com/airvzxf/assembly-from-the-ground-up-x86-32/tree/main/src/resource/asm

@@ -528,7 +528,7 @@ calls changes:
 ```
 
 **Create a file called `heynow.txt` with the words "Hey diddle
-diddle!".** `open` with the flags `03101` creates the file (or empties
+diddle!".** `open` with the flags `01101` creates the file (or empties
 it if it already exists):
 
 ```{.gnuassembler .numberLines include=resource/asm/0AK-05-03-heynow.s}

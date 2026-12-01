@@ -81,6 +81,7 @@
 
         .equ ST_FILE_DESCRIPTOR,  -4
 
+    .section .text
         .globl _start
 
 _start:

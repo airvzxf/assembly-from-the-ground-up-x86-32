@@ -120,8 +120,8 @@ pushl %eax
 is equivalent to
 
 ```{.gnuassembler}
-movl %eax, (%esp)
 subl $4, %esp
+movl %eax, (%esp)
 ```
 
 Likewise, the instruction:
@@ -144,8 +144,8 @@ sections is inaccessible memory - you are not allowed to access it until
 you tell the kernel that you need it.[^9-3] If you try, you will get an
 error (the error message is usually \"segmentation fault\"). The same
 will happen if you try to access data before the beginning of your
-program, 0x08048000. The last accessible memory address to your program
-is called the *system break* (also called the *current
+program, 0x08048000. The address right after the last accessible memory
+address of your program is called the *system break* (also called the *current
 break* or just the *break*).
 
 
@@ -609,7 +609,7 @@ We now know that Linux maps all of our virtual memory into physical
 memory or swap. If you try to access a piece of virtual memory
 that hasn\'t been mapped yet, it triggers an error known as a
 segmentation fault, which will terminate your program. The program break
-point, if you remember, is the last valid address you can use. Now, this
+point, if you remember, is the first address you can\'t use. Now, this
 is all great if you know beforehand how much storage you will need. You
 can just add all the memory you need to your `.data` or `.bss` sections,
 and it will all be there. However, let\'s say you don\'t know how much
@@ -631,8 +631,8 @@ memory, Linux will return the new break point in _%eax_. The new break
 point might actually be larger than what you asked for, because Linux
 rounds up to the nearest page. If there is not enough physical memory or
 swap to fulfill your request, Linux will return a zero in _%eax_. Also, if
-you call `brk` with a zero in _%ebx_, it will simply return the last usable
-memory address.
+you call `brk` with a zero in _%ebx_, it will simply return the current
+break point.
 
 The problem with this method is keeping track of the memory we request.
 Let\'s say I need to move the break to have room to load a file, and
@@ -746,13 +746,13 @@ the discussion earlier, the current break can be found using the
 ```{.gnuassembler .numberLines include=resource/asm/009-02-alloc.s startLine=92 endLine=101}
 ```
 
-Anyway, after `int $LINUX_SYSCALL`, `%eax` holds the last valid address.
-We actually want the first invalid address instead of the last valid
-address, so we just increment `%eax`. Then we move that value to the
-`heap_begin` and `current_break` locations. Then we leave the function.
+Anyway, after `int $LINUX_SYSCALL`, `%eax` holds the current break,
+which is the first invalid address. That is exactly where our heap
+begins, so we move that value to the `heap_begin` and `current_break`
+locations. Then we leave the function.
 The code looks like this:
 
-```{.gnuassembler .numberLines include=resource/asm/009-02-alloc.s startLine=103 endLine=120}
+```{.gnuassembler .numberLines include=resource/asm/009-02-alloc.s startLine=103 endLine=115}
 ```
 
 The heap consists of the memory between `heap_begin` and
@@ -788,7 +788,7 @@ comments so you\'ll know which register holds which value.
 Now that you\'ve looked back through the code, let\'s examine it one
 line at a time. We start off like this:
 
-```{.gnuassembler .numberLines include=resource/asm/009-02-alloc.s startLine=164 endLine=181}
+```{.gnuassembler .numberLines include=resource/asm/009-02-alloc.s startLine=159 endLine=176}
 ```
 
 This part initializes all of our registers. The first two lines are
@@ -802,7 +802,7 @@ to examine memory regions until we either find an open memory region or
 determine that we need more memory. Our first instructions check to see
 if we need more memory:
 
-```{.gnuassembler .numberLines include=resource/asm/009-02-alloc.s startLine=184 endLine=190}
+```{.gnuassembler .numberLines include=resource/asm/009-02-alloc.s startLine=179 endLine=185}
 ```
 
 _%eax_ holds the current memory region being examined and _%ebx_ holds the
@@ -811,7 +811,7 @@ examined is past the end of the heap, it means we need more memory to
 allocate a region of this size. Let\'s skip down to `_move_break` and see
 what happens there:
 
-```{.gnuassembler .numberLines include=resource/asm/009-02-alloc.s startLine=268 endLine=313}
+```{.gnuassembler .numberLines include=resource/asm/009-02-alloc.s startLine=263 endLine=308}
 ```
 
 When we reach this point in the code, _%ebx_ holds where we want the next
@@ -820,20 +820,20 @@ _%ebx_, and that\'s where we want the system break to be. We then push all
 the registers we want to save on the stack, and call the `brk` system
 call. After that we check for errors:
 
-```{.gnuassembler .numberLines include=resource/asm/009-02-alloc.s startLine=315 endLine=316}
+```{.gnuassembler .numberLines include=resource/asm/009-02-alloc.s startLine=310 endLine=311}
 ```
 
 If there were no errors we pop the registers back off the stack, mark
 the memory as unavailable, record the size of the memory, and make sure
 _%eax_ points to the start of usable memory (which is *after* the header).
 
-```{.gnuassembler .numberLines include=resource/asm/009-02-alloc.s startLine=318 endLine=344}
+```{.gnuassembler .numberLines include=resource/asm/009-02-alloc.s startLine=313 endLine=339}
 ```
 
 Then we store the new program break and return the pointer to the
 allocated memory.
 
-```{.gnuassembler .numberLines include=resource/asm/009-02-alloc.s startLine=346 endLine=352}
+```{.gnuassembler .numberLines include=resource/asm/009-02-alloc.s startLine=341 endLine=347}
 ```
 
 The `_error` code just returns 0 in _%eax_, so we won\'t discuss it.
@@ -842,7 +842,7 @@ Let\'s go back look at the rest of the loop. What happens if the current
 memory being looked at isn\'t past the end of the heap? Well, let\'s
 look.
 
-```{.gnuassembler .numberLines include=resource/asm/009-02-alloc.s startLine=192 endLine=207}
+```{.gnuassembler .numberLines include=resource/asm/009-02-alloc.s startLine=187 endLine=202}
 ```
 
 This first grabs the size of the memory region and puts it in _%edx_. Then
@@ -856,7 +856,7 @@ Let\'s say that the space was available, and so we keep going. Then we
 check to see if this space is big enough to hold the requested amount of
 memory. The size of this region is being held in _%edx_, so we do this:
 
-```{.gnuassembler .numberLines include=resource/asm/009-02-alloc.s startLine=209 endLine=216}
+```{.gnuassembler .numberLines include=resource/asm/009-02-alloc.s startLine=204 endLine=211}
 ```
 
 If the requested size is less than or equal to the current region\'s
@@ -864,7 +864,7 @@ size, we can use this block. It doesn\'t matter if the current region is
 larger than requested, because the extra space will just be unused. So,
 let\'s jump down to `_allocate_here` and see what happens:
 
-```{.gnuassembler .numberLines include=resource/asm/009-02-alloc.s startLine=244 endLine=266}
+```{.gnuassembler .numberLines include=resource/asm/009-02-alloc.s startLine=239 endLine=261}
 ```
 
 It marks the memory as being unavailable. Then it moves the pointer _%eax_
@@ -882,7 +882,7 @@ Remember that _%edx_ is holding the size of the current memory region, and
 `HEADER_SIZE` is the symbol for the size of the memory region\'s header.
 So this code will move us to the next memory region:
 
-```{.gnuassembler .numberLines include=resource/asm/009-02-alloc.s startLine=218 endLine=242}
+```{.gnuassembler .numberLines include=resource/asm/009-02-alloc.s startLine=213 endLine=237}
 ```
 
 And now the function runs another loop.
@@ -911,7 +911,7 @@ That\'s because it doesn\'t have to do any searching at all. It can just
 mark the current memory region as `AVAILABLE`, and `_allocate` will find
 it next time it is called. So we have:
 
-```{.gnuassembler .numberLines include=resource/asm/009-02-alloc.s startLine=391 endLine=410}
+```{.gnuassembler .numberLines include=resource/asm/009-02-alloc.s startLine=386 endLine=405}
 ```
 
 In this function, we don\'t have to save _%ebp_ or _%esp_

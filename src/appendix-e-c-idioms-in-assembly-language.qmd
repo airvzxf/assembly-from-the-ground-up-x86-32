@@ -120,7 +120,7 @@ This would be rendered in assembly language as:
 
 foo:
     pushl %ebp              # Save old base pointer.
-    movl  %esp, $ebp        # Make stack pointer base
+    movl  %esp, %ebp        # Make stack pointer base
                             # pointer.
     subl  $4, %esp          # Make room for
                             # my_local_var.
@@ -182,7 +182,7 @@ This can be rendered in assembly language like this:
 loop_begin:
     movl  a, %eax
     movl  b, %ebx
-    cmpl  %eax, %ebx
+    cmpl  %ebx, %eax
     jge   loop_end
 
 loop_body:                  # Do stuff here.

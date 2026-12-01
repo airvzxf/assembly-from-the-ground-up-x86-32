@@ -31,7 +31,7 @@ In our programs we will deal with files in the following ways:
     character of the filename should be stored in _%ebx_. The
     read/write intentions, represented as a number, should be stored in
     _%ecx_. For now, use 0 for files you want to read from, and
-    03101 for files you want to write to (you must include the leading
+    01101 for files you want to write to (you must include the leading
     zero).[^5-1] Finally, the permission set should be stored as a number
     in _%edx_. If you are unfamiliar with UNIX permissions, just
     use 0666 for the permissions (again, you must include the leading
@@ -124,8 +124,8 @@ and have placed the file descriptor in _%ebx_:
 
 ```{.gnuassembler}
 movl $my_buffer, %ecx
-movl 500, %edx
-movl 3, %eax
+movl $500, %edx
+movl $3, %eax
 int  $0x80
 ```
 
@@ -201,8 +201,8 @@ do so, let\'s think about what we need to do to get the job done:
 
 -   Begin the program by opening the necessary files.
 
-Notice that I\'ve specified things in reverse order that they will be
-done. That\'s a useful trick in writing complex programs - first decide
+Notice that I\'ve specified things in the reverse order of how they will
+be done. That\'s a useful trick in writing complex programs - first decide
 the meat of what is being done. In this case, it\'s converting blocks of
 characters to upper-case. Then, you think about what all needs to be
 setup and processed to get that to happen. In this case, you have to
@@ -364,8 +364,9 @@ end, we jump back to the beginning of the loop (the `_convert_loop`
 label). If we are at the end, it simply continues on to the end of the
 function. Because we are modifying the buffer directly, we don\'t need
 to return anything to the calling program - the changes are already in
-the buffer. The label `_end_convert_loop` is not needed, but it\'s there
-so it\'s easy to see where the parts of the program are.
+the buffer. The label `_end_convert_loop` is also the target of the
+sanity check at the beginning of the function, which skips the loop when
+the buffer is empty.
 
 Now we know how the conversion process works. Now we need to figure out
 how to get the data in and out of the files.
