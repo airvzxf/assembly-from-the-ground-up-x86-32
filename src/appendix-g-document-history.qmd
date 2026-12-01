@@ -19,7 +19,9 @@
     chapter, with search and download links for the PDF, ePUB and
     example source code. The copyright page and Appendix J
     now link to the x86-64 edition, published in its own repository and
-    at asm64.rovisoft.net.
+    at asm64.rovisoft.net. Applied the valid errata from the bug reports
+    and support requests of the book's official Savannah page, and
+    recorded the review in Appendix J.
 
 -   12/15/2020 - Version 2.1 - Israel Roldan (AirvZxf) convert the DocBook
     to a Pandoc's Markdown then it will export to ePUB, PDF, HTML and
